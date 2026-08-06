@@ -1,0 +1,626 @@
+/* =========================================================
+   RESTAURANTPRO - SISTEMA VISUAL DEL PANEL ADMINISTRATIVO
+   ========================================================= */
+
+/* ---------- VARIABLES ---------- */
+
+:root {
+  /* Fondos */
+  --rp-bg: #0b1017;
+  --rp-bg-secondary: #101720;
+  --rp-sidebar: #0d141c;
+
+  /* Superficies */
+  --rp-card: #151d27;
+  --rp-card-light: #1a2430;
+  --rp-card-hover: #202b38;
+
+  /* Bordes */
+  --rp-border: rgba(255, 255, 255, 0.07);
+  --rp-border-light: rgba(255, 255, 255, 0.12);
+
+  /* Color principal */
+  --rp-primary: #ff5a1f;
+  --rp-primary-hover: #e94d16;
+  --rp-primary-soft: rgba(255, 90, 31, 0.13);
+
+  /* Colores secundarios */
+  --rp-green: #22c55e;
+  --rp-green-soft: rgba(34, 197, 94, 0.12);
+
+  --rp-blue: #3b82f6;
+  --rp-blue-soft: rgba(59, 130, 246, 0.12);
+
+  --rp-yellow: #f59e0b;
+  --rp-yellow-soft: rgba(245, 158, 11, 0.12);
+
+  --rp-purple: #a855f7;
+  --rp-purple-soft: rgba(168, 85, 247, 0.12);
+
+  --rp-red: #ef4444;
+  --rp-red-soft: rgba(239, 68, 68, 0.12);
+
+  /* Textos */
+  --rp-text: #f8fafc;
+  --rp-text-secondary: #94a3b8;
+  --rp-text-muted: #64748b;
+
+  /* Sombras */
+  --rp-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+
+  --rp-shadow-large: 0 20px 55px rgba(0, 0, 0, 0.35);
+
+  /* Radios */
+  --rp-radius-sm: 10px;
+  --rp-radius: 16px;
+  --rp-radius-lg: 22px;
+
+  /* Sidebar */
+  --rp-sidebar-width: 255px;
+
+  /* Transiciones */
+  --rp-transition: 0.25s ease;
+}
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--rp-bg);
+  color: var(--rp-text);
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* =========================================================
+   TEXTO
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+}
+
+.rp-title {
+  color: var(--rp-text);
+
+  font-size: 30px;
+  font-weight: 700;
+
+  letter-spacing: -0.6px;
+}
+
+.rp-subtitle {
+  color: var(--rp-text-secondary);
+
+  font-size: 14px;
+
+  margin-top: 5px;
+}
+
+.rp-muted {
+  color: var(--rp-text-secondary);
+}
+
+/* =========================================================
+   TARJETAS
+   ========================================================= */
+
+.rp-card {
+  position: relative;
+
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)), var(--rp-card);
+
+  border: 1px solid var(--rp-border);
+
+  border-radius: var(--rp-radius-lg);
+
+  box-shadow: var(--rp-shadow);
+
+  transition:
+    transform var(--rp-transition),
+    border-color var(--rp-transition),
+    box-shadow var(--rp-transition);
+
+  overflow: hidden;
+}
+
+.rp-card:hover {
+  border-color: var(--rp-border-light);
+}
+
+/* ---------- Tarjeta interactiva ---------- */
+
+.rp-card-hover:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+.rp-btn {
+  border: none;
+  outline: none;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  height: 44px;
+
+  padding: 0 18px;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: var(--rp-transition);
+
+  text-decoration: none;
+}
+
+/* ---------- Principal ---------- */
+
+.rp-btn-primary {
+  color: white;
+
+  background: linear-gradient(135deg, #ff6a2f, var(--rp-primary));
+
+  box-shadow: 0 8px 22px rgba(255, 90, 31, 0.18);
+}
+
+.rp-btn-primary:hover {
+  transform: translateY(-2px);
+
+  background: linear-gradient(135deg, #ff7840, #f4511e);
+
+  box-shadow: 0 10px 28px rgba(255, 90, 31, 0.28);
+}
+
+/* ---------- Secundario ---------- */
+
+.rp-btn-secondary {
+  background: var(--rp-card-light);
+
+  color: var(--rp-text);
+
+  border: 1px solid var(--rp-border);
+}
+
+.rp-btn-secondary:hover {
+  background: var(--rp-card-hover);
+
+  border-color: var(--rp-border-light);
+}
+
+/* ---------- Peligro ---------- */
+
+.rp-btn-danger {
+  background: var(--rp-red-soft);
+
+  color: #f87171;
+
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+.rp-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.rp-input {
+  width: 100%;
+
+  height: 46px;
+
+  padding: 0 15px;
+
+  color: var(--rp-text);
+
+  background: var(--rp-bg-secondary);
+
+  border: 1px solid var(--rp-border);
+
+  border-radius: 12px;
+
+  outline: none;
+
+  font-size: 14px;
+
+  transition: var(--rp-transition);
+}
+
+.rp-input::placeholder {
+  color: var(--rp-text-muted);
+}
+
+.rp-input:focus {
+  border-color: var(--rp-primary);
+
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.11);
+}
+
+/* =========================================================
+   BADGES / ESTADOS
+   ========================================================= */
+
+.rp-badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 6px 10px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+/* Verde */
+
+.rp-badge-success {
+  background: var(--rp-green-soft);
+  color: #4ade80;
+}
+
+/* Naranja */
+
+.rp-badge-primary {
+  background: var(--rp-primary-soft);
+  color: #ff7a45;
+}
+
+/* Azul */
+
+.rp-badge-blue {
+  background: var(--rp-blue-soft);
+  color: #60a5fa;
+}
+
+/* Amarillo */
+
+.rp-badge-warning {
+  background: var(--rp-yellow-soft);
+  color: #fbbf24;
+}
+
+/* Rojo */
+
+.rp-badge-danger {
+  background: var(--rp-red-soft);
+  color: #f87171;
+}
+
+/* =========================================================
+   TABLAS
+   ========================================================= */
+
+.rp-table-container {
+  width: 100%;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--rp-border);
+
+  border-radius: var(--rp-radius-lg);
+
+  background: var(--rp-card);
+}
+
+.rp-table {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+.rp-table th {
+  text-align: left;
+
+  padding: 15px 18px;
+
+  color: var(--rp-text-secondary);
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+
+  background: rgba(255, 255, 255, 0.015);
+
+  border-bottom: 1px solid var(--rp-border);
+}
+
+.rp-table td {
+  padding: 16px 18px;
+
+  color: #e2e8f0;
+
+  font-size: 14px;
+
+  border-bottom: 1px solid var(--rp-border);
+}
+
+.rp-table tbody tr {
+  transition: background var(--rp-transition);
+}
+
+.rp-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.rp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   AVATARES
+   ========================================================= */
+
+.rp-avatar {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================================
+   SEPARADORES
+   ========================================================= */
+
+.rp-divider {
+  width: 100%;
+
+  height: 1px;
+
+  background: var(--rp-border);
+
+  margin: 20px 0;
+}
+
+/* =========================================================
+   ICON BOX
+   ========================================================= */
+
+.rp-icon-box {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 13px;
+}
+
+.rp-icon-orange {
+  background: var(--rp-primary-soft);
+  color: var(--rp-primary);
+}
+
+.rp-icon-blue {
+  background: var(--rp-blue-soft);
+  color: #60a5fa;
+}
+
+.rp-icon-green {
+  background: var(--rp-green-soft);
+  color: #4ade80;
+}
+
+.rp-icon-yellow {
+  background: var(--rp-yellow-soft);
+  color: #fbbf24;
+}
+
+.rp-icon-purple {
+  background: var(--rp-purple-soft);
+  color: #c084fc;
+}
+
+/* =========================================================
+   GRID
+   ========================================================= */
+
+.rp-grid {
+  display: grid;
+
+  gap: 20px;
+}
+
+.rp-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rp-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rp-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* =========================================================
+   CONTENEDORES
+   ========================================================= */
+
+.rp-section {
+  margin-bottom: 28px;
+}
+
+.rp-content-padding {
+  padding: 28px 32px;
+}
+
+/* =========================================================
+   ANIMACIONES
+   ========================================================= */
+
+@keyframes rpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rp-fade-in {
+  animation: rpFadeIn 0.45s ease both;
+}
+
+@keyframes rpPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.rp-pulse {
+  animation: rpPulse 2s infinite;
+}
+
+/* =========================================================
+   UTILIDADES
+   ========================================================= */
+
+.rp-flex {
+  display: flex;
+}
+
+.rp-align-center {
+  align-items: center;
+}
+
+.rp-justify-between {
+  justify-content: space-between;
+}
+
+.rp-gap-1 {
+  gap: 8px;
+}
+
+.rp-gap-2 {
+  gap: 12px;
+}
+
+.rp-gap-3 {
+  gap: 18px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .rp-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rp-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .rp-content-padding {
+    padding: 20px;
+  }
+
+  .rp-grid-4,
+  .rp-grid-3,
+  .rp-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .rp-title {
+    font-size: 25px;
+  }
+}
